@@ -21,12 +21,9 @@
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var isHuawei=/HUAWEI|HONOR|HMSCore|HuaweiBrowser|HarmonyOS/i.test(ua);
   var isAndroid=/Android/i.test(ua);
-  if(isIOS){document.getElementById("ios").href=IOS;}
   if(isAndroid){document.getElementById("play").href=PLAY_APP;document.getElementById("ag").href=AG_APP;}
   var url=isIOS?IOS:(isHuawei?AG_APP:(isAndroid?PLAY_APP:null));
   if(url){location.replace(url);}
-  // iOS: if the App Store app did not take over, fall back to the web listing.
-  if(isIOS){setTimeout(function(){if(!document.hidden){location.replace(IOS_WEB);}},1500);}
 })();
 </script>
 </body></html>

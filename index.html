@@ -35,7 +35,8 @@ a.main{background:#1f5a2e;color:#fff;font-size:20px;padding:20px;box-shadow:0 8p
   var main=isIOS?ios:(isHuawei?ag:(isAndroid?play:null));
   if(main){
     main.className="main";
-    main.textContent=(main===ios?"افتح في App Store · Open in App Store":main===ag?"افتح في AppGallery · Open in AppGallery":"افتح في Google Play · Open in Google Play");
+    var n=(main===ios?"App Store":main===ag?"AppGallery":"Google Play");
+    main.innerHTML="<bdi>افتح في "+n+"</bdi><br><span dir=\"ltr\" style=\"font-size:15px;opacity:.85\">Open in "+n+"</span>";
     box.insertBefore(main,box.firstChild);
     // Try to open the store app right away; some in-app browsers block this, so the button above stays as a one-tap fallback.
     location.href=main.href;

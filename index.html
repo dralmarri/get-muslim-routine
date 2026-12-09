@@ -10,7 +10,8 @@
 <script>
 (function(){
   var PKG="com.muslimroutine.app";
-  var IOS="https://apps.apple.com/app/id6755929616";
+  var IOS_WEB="https://apps.apple.com/app/id6755929616";
+  var IOS="itms-apps://apps.apple.com/app/id6755929616";
   var PLAY_WEB="https://play.google.com/store/apps/details?id="+PKG;
   var AG_WEB="https://appgallery.huawei.com/app/C116555729";
   // Android intents open the store app itself; the browser falls back to the web page if the store app is missing.
@@ -20,9 +21,12 @@
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var isHuawei=/HUAWEI|HONOR|HMSCore|HuaweiBrowser|HarmonyOS/i.test(ua);
   var isAndroid=/Android/i.test(ua);
+  if(isIOS){document.getElementById("ios").href=IOS;}
   if(isAndroid){document.getElementById("play").href=PLAY_APP;document.getElementById("ag").href=AG_APP;}
   var url=isIOS?IOS:(isHuawei?AG_APP:(isAndroid?PLAY_APP:null));
   if(url){location.replace(url);}
+  // iOS: if the App Store app did not take over, fall back to the web listing.
+  if(isIOS){setTimeout(function(){if(!document.hidden){location.replace(IOS_WEB);}},1500);}
 })();
 </script>
 </body></html>

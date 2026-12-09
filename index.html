@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روتين المسلم · Muslim Routine</title>
+<script>
+(function(){
+  var IOS="https://apps.apple.com/app/id6755929616";
+  var PLAY="https://play.google.com/store/apps/details?id=com.muslimroutine.app";
+  var HUAWEI="https://appgallery.huawei.com/app/C116555729";
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isHuawei=/HUAWEI|HONOR|HMSCore|HuaweiBrowser|HarmonyOS/i.test(ua);
+  var isAndroid=/Android/i.test(ua);
+  var url=isIOS?IOS:(isHuawei?HUAWEI:(isAndroid?PLAY:null));
+  if(url){location.replace(url);}
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#eef9f0;color:#1f5a2e;text-align:center;padding:40px 16px}a{display:block;margin:12px auto;max-width:280px;padding:14px;border-radius:12px;background:#1f5a2e;color:#fff;text-decoration:none;font-weight:700}</style>
+</head><body>
+<h1>روتين المسلم<br><small>Muslim Routine</small></h1>
+<a href="https://apps.apple.com/app/id6755929616">App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.muslimroutine.app">Google Play</a>
+<a href="https://appgallery.huawei.com/app/C116555729">Huawei AppGallery</a>
+</body></html>

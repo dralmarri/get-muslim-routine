@@ -1,17 +1,25 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>روتين المسلم · Muslim Routine</title>
-<style>body{font-family:system-ui,sans-serif;background:#eef9f0;color:#1f5a2e;text-align:center;padding:40px 16px}a{display:block;margin:12px auto;max-width:280px;padding:14px;border-radius:12px;background:#1f5a2e;color:#fff;text-decoration:none;font-weight:700}</style>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#eef9f0;color:#1f5a2e;text-align:center;padding:36px 16px;margin:0}
+h1{margin:0 0 6px;font-size:30px}h1 small{display:block;font-size:18px;opacity:.8}
+p{margin:6px 0 22px;font-size:15px;opacity:.85}
+a{display:block;margin:12px auto;max-width:320px;padding:15px;border-radius:14px;background:#fff;color:#1f5a2e;border:2px solid #1f5a2e;text-decoration:none;font-weight:700;font-size:17px}
+a.main{background:#1f5a2e;color:#fff;font-size:20px;padding:20px;box-shadow:0 8px 20px rgba(31,90,46,.3)}
+</style>
 </head><body>
-<h1>روتين المسلم<br><small>Muslim Routine</small></h1>
+<h1>روتين المسلم<small>Muslim Routine</small></h1>
+<p>اضغط لفتح المتجر وتحميل التطبيق<br>Tap to open the store and download</p>
+<div id="btns">
 <a id="ios" href="https://apps.apple.com/app/id6755929616">App Store</a>
 <a id="play" href="https://play.google.com/store/apps/details?id=com.muslimroutine.app">Google Play</a>
 <a id="ag" href="https://appgallery.huawei.com/app/C116555729">Huawei AppGallery</a>
+</div>
 <script>
 (function(){
   var PKG="com.muslimroutine.app";
-  var IOS_WEB="https://apps.apple.com/app/id6755929616";
-  var IOS="itms-apps://apps.apple.com/app/id6755929616";
+  var IOS_APP="itms-apps://apps.apple.com/app/id6755929616";
   var PLAY_WEB="https://play.google.com/store/apps/details?id="+PKG;
   var AG_WEB="https://appgallery.huawei.com/app/C116555729";
   // Android intents open the store app itself; the browser falls back to the web page if the store app is missing.
@@ -21,9 +29,17 @@
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var isHuawei=/HUAWEI|HONOR|HMSCore|HuaweiBrowser|HarmonyOS/i.test(ua);
   var isAndroid=/Android/i.test(ua);
-  if(isAndroid){document.getElementById("play").href=PLAY_APP;document.getElementById("ag").href=AG_APP;}
-  var url=isIOS?IOS:(isHuawei?AG_APP:(isAndroid?PLAY_APP:null));
-  if(url){location.replace(url);}
+  var ios=document.getElementById("ios"),play=document.getElementById("play"),ag=document.getElementById("ag"),box=document.getElementById("btns");
+  if(isIOS){ios.href=IOS_APP;}
+  if(isAndroid){play.href=PLAY_APP;ag.href=AG_APP;}
+  var main=isIOS?ios:(isHuawei?ag:(isAndroid?play:null));
+  if(main){
+    main.className="main";
+    main.textContent=(main===ios?"افتح في App Store · Open in App Store":main===ag?"افتح في AppGallery · Open in AppGallery":"افتح في Google Play · Open in Google Play");
+    box.insertBefore(main,box.firstChild);
+    // Try to open the store app right away; some in-app browsers block this, so the button above stays as a one-tap fallback.
+    location.href=main.href;
+  }
 })();
 </script>
 </body></html>
